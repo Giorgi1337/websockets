@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // WebSocket API
+    implementation 'javax.websocket:javax.websocket-api:1.1'
+
+    // Tyrus - Reference implementation of WebSocket
+    implementation 'org.glassfish.tyrus.bundles:tyrus-standalone-client:1.19'
+    implementation 'org.glassfish.tyrus:tyrus-server:1.19'
+    implementation 'org.glassfish.tyrus:tyrus-container-grizzly-server:1.19'
+}
+
+application {
+    mainClass = 'com.example.websocket.WebSocketServer'
+}
+
+tasks.register('runClient', JavaExec) {
+    group = 'application'
+    description = 'Run the WebSocket client'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.example.websocket.WebSocketClient'
+    standardInput = System.in
+}
